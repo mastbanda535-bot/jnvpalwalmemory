@@ -1,0 +1,331 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #111;
+    color: white;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,0.65),
+            rgba(0,0,0,0.8)
+        ),
+        radial-gradient(circle at center, #4b3b6b, #111 70%);
+}
+
+.hero-content {
+    padding: 30px;
+}
+
+.small-title {
+    letter-spacing: 6px;
+    font-size: 14px;
+    opacity: 0.7;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(50px, 9vw, 110px);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.subtitle {
+    font-size: 20px;
+    opacity: 0.8;
+    margin-bottom: 35px;
+}
+
+.hero button {
+    padding: 15px 30px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: white;
+    color: black;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.hero button:hover {
+    transform: scale(1.08);
+}
+
+
+/* =========================
+   SECTIONS
+========================= */
+
+.section {
+    padding: 100px 6%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.section-description {
+    color: #aaa;
+    margin-bottom: 50px;
+}
+
+
+/* =========================
+   PHOTO GALLERY
+========================= */
+
+.gallery {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fill, minmax(220px, 1fr));
+
+    gap: 15px;
+}
+
+.photo-card {
+    position: relative;
+
+    height: 250px;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    background: #222;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.5s;
+}
+
+.photo-card:hover img {
+    transform: scale(1.08);
+}
+
+
+/* =========================
+   VIDEOS
+========================= */
+
+.videos-section {
+    background: #181818;
+}
+
+.video-gallery {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(300px, 1fr));
+
+    gap: 25px;
+}
+
+.video-card {
+    background: #222;
+
+    padding: 10px;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+}
+
+.video-card video {
+    width: 100%;
+
+    border-radius: 10px;
+
+    display: block;
+}
+
+
+/* =========================
+   LIGHTBOX
+========================= */
+
+.lightbox {
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0,0,0,0.95);
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 1000;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 85%;
+    max-height: 85%;
+
+    object-fit: contain;
+
+    border-radius: 10px;
+}
+
+.close {
+    position: absolute;
+
+    top: 25px;
+    right: 40px;
+
+    font-size: 45px;
+
+    cursor: pointer;
+
+    z-index: 1001;
+}
+
+.prev,
+.next {
+    position: absolute;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    border: none;
+
+    background: rgba(255,255,255,0.15);
+
+    color: white;
+
+    font-size: 30px;
+
+    padding: 15px 20px;
+
+    cursor: pointer;
+
+    border-radius: 10px;
+}
+
+.prev {
+    left: 30px;
+}
+
+.next {
+    right: 30px;
+}
+
+.prev:hover,
+.next:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    padding: 100px 20px;
+
+    text-align: center;
+
+    background: #080808;
+}
+
+footer h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #aaa;
+}
+
+.copyright {
+    margin-top: 30px;
+    font-size: 13px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .section {
+        padding: 70px 20px;
+    }
+
+    .section h2 {
+        font-size: 32px;
+    }
+
+    .gallery {
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap: 8px;
+    }
+
+    .photo-card {
+        height: 180px;
+    }
+
+    .video-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .prev {
+        left: 10px;
+    }
+
+    .next {
+        right: 10px;
+    }
+
+    .lightbox img {
+        max-width: 90%;
+    }
+
+}
